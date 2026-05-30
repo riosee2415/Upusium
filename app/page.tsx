@@ -3,7 +3,7 @@ import { isClosed } from '@/lib/deadline'
 import type { Round } from '@/lib/types'
 import ApplyForm from './apply-form'
 import Reveal from './_components/Reveal'
-import SpotlightCard from './_components/SpotlightCard'
+import Tilt3D from './_components/Tilt3D'
 
 export const dynamic = 'force-dynamic'
 
@@ -119,7 +119,7 @@ export default async function Home() {
           className="rise order-1 lg:order-2"
           style={{ animationDelay: '0.2s' }}
         >
-          <SpotlightCard className="glass-strong overflow-hidden rounded-[1.5rem] p-2">
+          <Tilt3D className="float glass-strong overflow-hidden rounded-[1.5rem] p-2">
             <div className="overflow-hidden rounded-[1.1rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -128,7 +128,7 @@ export default async function Home() {
                 className="aspect-[3/2] w-full object-cover"
               />
             </div>
-          </SpotlightCard>
+          </Tilt3D>
         </div>
       </section>
 

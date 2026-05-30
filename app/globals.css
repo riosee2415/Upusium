@@ -38,70 +38,58 @@ body {
   letter-spacing: -0.011em;
 }
 
-/* ---------- Aurora background (fixed, behind everything) ---------- */
-.aurora {
+/* ---------- Interactive 3D backdrop (mouse + scroll parallax) ---------- */
+.backdrop-3d {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  --px: 0;
+  --py: 0;
+}
+.backdrop-gradient {
+  position: absolute;
+  inset: -12%;
+  translate: calc(var(--px) * -16px) calc(var(--py) * -16px);
   background:
     radial-gradient(
-      55% 45% at 72% 10%,
-      rgba(91, 134, 255, 0.22),
+      52% 42% at 72% 8%,
+      rgba(91, 134, 255, 0.24),
       transparent 70%
     ),
     radial-gradient(
-      52% 45% at 10% 26%,
-      rgba(37, 71, 200, 0.18),
+      50% 42% at 8% 24%,
+      rgba(37, 71, 200, 0.2),
       transparent 70%
     ),
     radial-gradient(
-      62% 55% at 50% 102%,
-      rgba(30, 58, 138, 0.2),
+      60% 55% at 50% 104%,
+      rgba(30, 58, 138, 0.22),
       transparent 70%
     ),
     linear-gradient(180deg, #05060c, #080b18);
 }
-.aurora::before,
-.aurora::after {
-  content: "";
+.backdrop-orbs {
+  position: absolute;
+  inset: 0;
+  translate: 0 var(--sy, 0px);
+}
+.orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(95px);
-  opacity: 0.55;
+  filter: blur(48px);
+  opacity: 0.5;
+  translate: calc(var(--px) * var(--depth, 20) * -1px)
+    calc(var(--py) * var(--depth, 20) * -1px);
+  animation: orbFloat var(--dur, 16s) ease-in-out infinite alternate;
+  will-change: transform, translate;
 }
-.aurora::before {
-  width: 54vw;
-  height: 54vw;
-  left: 50%;
-  top: -14%;
-  background: radial-gradient(
-    circle,
-    rgba(91, 134, 255, 0.55),
-    transparent 65%
-  );
-  animation: drift1 20s ease-in-out infinite alternate;
-}
-.aurora::after {
-  width: 48vw;
-  height: 48vw;
-  left: -10%;
-  top: 44%;
-  background: radial-gradient(
-    circle,
-    rgba(39, 71, 200, 0.5),
-    transparent 65%
-  );
-  animation: drift2 24s ease-in-out infinite alternate;
-}
-@keyframes drift1 {
-  to {
-    transform: translate(-12%, 16%) scale(1.18);
+@keyframes orbFloat {
+  0% {
+    transform: translateY(0) scale(1);
   }
-}
-@keyframes drift2 {
-  to {
-    transform: translate(16%, -10%) scale(1.12);
+  100% {
+    transform: translateY(-46px) scale(1.14);
   }
 }
 
@@ -131,7 +119,6 @@ body {
     0 40px 90px -34px rgba(8, 16, 50, 0.9),
     0 0 80px -34px rgba(91, 134, 255, 0.5);
 }
-/* glossy top-edge sheen */
 .glass::after,
 .glass-strong::after {
   content: "";
@@ -275,29 +262,70 @@ body {
   outline-offset: 2px;
 }
 
-/* ---------- Motion: entrance + scroll reveal ---------- */
+/* ---------- 3D motion: entrance + scroll reveal ---------- */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: perspective(1000px) rotateX(8deg) translateY(26px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: perspective(1000px) rotateX(0deg) translateY(0);
   }
 }
 .rise {
   opacity: 0;
-  animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  transform-origin: center top;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: perspective(1000px) rotateX(9deg) translateY(36px);
+  transform-origin: center top;
+  transition: opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal.in {
   opacity: 1;
-  transform: none;
+  transform: perspective(1000px) rotateX(0deg) translateY(0);
+}
+
+/* ---------- 3D tilt card (pointer-driven) ---------- */
+.tilt3d {
+  position: relative;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  opacity: var(--ta, 0);
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.35),
+    rgba(91, 134, 255, 0.1) 35%,
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+}
+
+/* ---------- Gentle continuous float ---------- */
+@keyframes floatY {
+  0% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 0 -14px;
+  }
+}
+.float {
+  animation: floatY 5.5s ease-in-out infinite alternate;
 }
 
 /* ---------- Pointer spotlight glow ---------- */
@@ -324,18 +352,25 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora::before,
-  .aurora::after {
+  .orb {
+    animation: none;
+  }
+  .float {
     animation: none;
   }
   .rise {
     animation: none;
     opacity: 1;
+    transform: none;
   }
   .reveal {
     transition: none;
     opacity: 1;
     transform: none;
+  }
+  .tilt3d {
+    transform: none !important;
+    transition: none;
   }
   .btn:hover:not(:disabled) {
     transform: none;

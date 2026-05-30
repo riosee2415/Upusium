@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import InteractiveBackdrop from "./_components/InteractiveBackdrop";
 
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
@@ -23,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${pretendard.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-bg text-fg antialiased">
-        <div className="aurora" aria-hidden="true" />
+        <InteractiveBackdrop />
         {children}
       </body>
     </html>
