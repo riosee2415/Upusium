@@ -41,12 +41,12 @@ export default function ApplyForm() {
 
   if (status === 'done') {
     return (
-      <div className="rise flex flex-col items-start gap-4 border-l-2 border-claret pl-6 py-2">
-        <span className="kicker text-[0.62rem] text-claret">접수 완료</span>
-        <p className="font-display text-3xl font-light leading-snug text-ink">
+      <div className="card flex flex-col items-start gap-3 p-8">
+        <span className="label text-accent">접수 완료</span>
+        <p className="text-2xl font-extrabold leading-snug text-ink">
           신청이 완료되었습니다.
         </p>
-        <p className="text-base leading-relaxed text-ink-soft">
+        <p className="text-base leading-relaxed text-muted">
           결과는 이메일로 안내드립니다. 마감 이후 추첨이 진행됩니다.
         </p>
       </div>
@@ -56,16 +56,16 @@ export default function ApplyForm() {
   const sending = status === 'sending'
 
   return (
-    <form onSubmit={onSubmit} className="space-y-8">
-      <div className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
-        <Field label="이메일" hint="결과 안내가 발송됩니다" required>
+    <form onSubmit={onSubmit} className="space-y-7">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <Field label="이메일" hint="결과 안내 발송" required>
           <input
             type="email"
             name="email"
             required
             autoComplete="email"
             placeholder="name@example.com"
-            className="field-line w-full pb-2 text-lg"
+            className="field"
           />
         </Field>
 
@@ -75,7 +75,7 @@ export default function ApplyForm() {
             name="nickname"
             required
             placeholder="예) 목요일의 미식가"
-            className="field-line w-full pb-2 text-lg"
+            className="field"
           />
         </Field>
 
@@ -83,8 +83,8 @@ export default function ApplyForm() {
           <input
             type="text"
             name="job"
-            placeholder="하는 일, 또는 비워두기"
-            className="field-line w-full pb-2 text-lg"
+            placeholder="하는 일 (비워둬도 됩니다)"
+            className="field"
           />
         </Field>
 
@@ -93,18 +93,18 @@ export default function ApplyForm() {
             type="text"
             name="food_restriction"
             placeholder="알레르기·기피 음식"
-            className="field-line w-full pb-2 text-lg"
+            className="field"
           />
         </Field>
       </div>
 
-      <Field label="참여 이유" hint="저녁을 함께 하고 싶은 마음을" required>
+      <Field label="참여 이유" required>
         <textarea
           name="reason"
           required
           rows={4}
           placeholder="어떤 저녁을 기대하시나요?"
-          className="field-line w-full resize-none pb-2 text-lg leading-relaxed"
+          className="field resize-none leading-relaxed"
         />
       </Field>
 
@@ -124,43 +124,32 @@ export default function ApplyForm() {
         }}
       />
 
-      <label className="flex cursor-pointer items-start gap-3 pt-2">
+      <label className="flex cursor-pointer items-start gap-3">
         <input
           type="checkbox"
           name="consent"
           required
-          className="mt-1 h-4 w-4 shrink-0 accent-[var(--claret)]"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--ink)]"
         />
-        <span className="text-sm leading-relaxed text-ink-soft">
+        <span className="text-sm leading-relaxed text-muted">
           신청·추첨·결과 안내를 위해 입력한 개인정보(이메일 등)의 수집과
           이용에 동의합니다.
-          <span className="text-claret"> (필수)</span>
+          <span className="font-semibold text-accent"> (필수)</span>
         </span>
       </label>
 
       {status === 'error' && (
         <p
           role="alert"
-          className="border-l-2 border-claret pl-4 text-sm italic text-claret"
+          className="rounded-lg border border-accent/40 bg-accent/5 px-4 py-3 text-sm font-medium text-accent"
         >
           {errorMsg}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={sending}
-        className="btn-press group inline-flex items-center gap-3 border border-ink bg-ink px-9 py-4 text-paper disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <span className="kicker text-[0.7rem]">
-          {sending ? '보내는 중…' : '신청서 보내기'}
-        </span>
-        <span
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        >
-          →
-        </span>
+      <button type="submit" disabled={sending} className="btn w-full sm:w-auto">
+        {sending ? '보내는 중…' : '신청서 보내기'}
+        {!sending && <span aria-hidden="true">→</span>}
       </button>
     </form>
   )
@@ -179,14 +168,12 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-3 flex items-baseline justify-between gap-3">
-        <span className="kicker text-[0.6rem] text-ink">
+      <span className="mb-2 flex items-baseline justify-between gap-3">
+        <span className="label">
           {label}
-          {required && <span className="text-claret"> *</span>}
+          {required && <span className="text-accent"> *</span>}
         </span>
-        {hint && (
-          <span className="text-xs italic text-ink-faint">{hint}</span>
-        )}
+        {hint && <span className="text-xs text-faint">{hint}</span>}
       </span>
       {children}
     </label>

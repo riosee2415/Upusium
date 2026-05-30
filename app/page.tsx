@@ -28,7 +28,6 @@ export default async function Home() {
       .maybeSingle<Round>()
     round = data ?? null
   } catch {
-    // env 미설정/네트워크 등 — 랜딩은 "다음 회차 준비" 상태로 폴백
     round = null
   }
 
@@ -36,128 +35,117 @@ export default async function Home() {
   const open = Boolean(round) && !closed
 
   return (
-    <main className="relative mx-auto flex w-full max-w-[68rem] flex-1 flex-col px-6 sm:px-10 lg:px-16">
-      {/* Masthead */}
-      <header className="rise flex items-center justify-between gap-4 border-b-2 border-double pt-10 pb-4 rule">
-        <span className="kicker text-[0.7rem] text-claret">우 푸 지 움</span>
-        <span className="kicker text-[0.62rem] text-ink-faint">
-          저녁 모임 · 비정기 간행
+    <div className="flex min-h-full flex-col">
+      {/* Top bar */}
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
+        <span className="text-lg font-extrabold tracking-tight text-ink">
+          Upusium
         </span>
+        <span className="label">저녁 모임</span>
       </header>
 
-      {/* Hero — magazine cover */}
-      <section className="relative grid flex-1 grid-cols-1 items-end gap-12 py-16 lg:grid-cols-12 lg:py-24">
-        <div className="lg:col-span-7">
-          <p
-            className="rise kicker text-[0.72rem] text-ink-faint"
-            style={{ animationDelay: '0.05s' }}
-          >
-            An Evening, Set for Twelve
-          </p>
-          <h1
-            className="rise font-display mt-5 text-[clamp(3.4rem,11vw,7.5rem)] font-light leading-[0.92] tracking-[-0.02em] text-ink"
-            style={{ animationDelay: '0.12s' }}
-          >
-            Upus<span className="text-claret">ium</span>
+      {/* Hero */}
+      <section className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:py-16">
+        <div className="order-2 lg:order-1">
+          <p className="label">주기적인 사적 저녁 모임</p>
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            저녁을 함께
+            <br />
+            나누는 사적인 식탁
           </h1>
-          <p
-            className="rise mt-7 max-w-md text-lg leading-relaxed text-ink-soft"
-            style={{ animationDelay: '0.22s' }}
-          >
-            긴 식탁과 느린 저녁. 잘 차린 음식과 더 잘 차린 대화 사이,
-            <span className="font-display italic"> 낯선 이들</span>이 모여
-            한 회차를 함께 짓습니다. 자리는 추첨으로 정합니다.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+            잘 차린 음식과 더 잘 차린 대화 사이, 낯선 이들이 모여 한
+            번의 저녁을 함께 짓습니다. 자리는 추첨으로 정합니다.
           </p>
-        </div>
 
-        {/* Colophon — details ledger */}
-        <aside
-          className="rise lg:col-span-5 lg:pb-2"
-          style={{ animationDelay: '0.32s' }}
-        >
-          <div className="border-t-2 border-double pt-5 rule">
-            {open && round ? (
-              <dl className="space-y-4">
-                <div className="flex items-baseline justify-between gap-6">
-                  <dt className="kicker text-[0.62rem] text-ink-faint">회차</dt>
-                  <dd className="font-display text-right text-lg text-ink">
-                    {round.name}
-                  </dd>
-                </div>
-                <div className="h-px w-full bg-rule/60" />
-                <div className="flex items-baseline justify-between gap-6">
-                  <dt className="kicker text-[0.62rem] text-ink-faint">
-                    신청 마감
-                  </dt>
-                  <dd className="text-right text-base text-ink-soft tabular-nums">
+          {open && round ? (
+            <div className="mt-9">
+              <dl className="flex flex-wrap items-center gap-x-8 gap-y-3">
+                <div>
+                  <dt className="label">신청 마감</dt>
+                  <dd className="mt-1 text-base font-semibold tabular-nums text-ink">
                     {formatKST(round.deadline)}
-                    <span className="ml-1 text-xs text-ink-faint">KST</span>
+                    <span className="ml-1.5 text-xs font-medium text-faint">
+                      KST
+                    </span>
                   </dd>
                 </div>
-                <div className="h-px w-full bg-rule/60" />
-                <div className="flex items-baseline justify-between gap-6">
-                  <dt className="kicker text-[0.62rem] text-ink-faint">정원</dt>
-                  <dd className="text-right text-base text-ink-soft">
-                    <span className="font-display text-2xl text-claret">
-                      {round.capacity}
-                    </span>{' '}
-                    석
+                <div>
+                  <dt className="label">정원</dt>
+                  <dd className="mt-1 text-base font-semibold text-ink">
+                    {round.capacity}석 한정
                   </dd>
                 </div>
               </dl>
-            ) : (
-              <div className="space-y-2">
-                <p className="kicker text-[0.62rem] text-ink-faint">
-                  현재 모집
-                </p>
-                <p className="font-display text-2xl leading-snug text-ink">
-                  다음 회차를 준비하고 있습니다.
-                </p>
-                <p className="text-sm leading-relaxed text-ink-soft">
-                  새 저녁이 정해지면 이 자리에 마감일과 정원을 펼쳐
-                  두겠습니다. 곧 다시 찾아주세요.
-                </p>
-              </div>
-            )}
+              <a href="#apply" className="btn mt-7">
+                신청하러 가기
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          ) : (
+            <div className="mt-9 inline-flex flex-col gap-1 border-l-2 border-accent pl-4">
+              <p className="text-base font-semibold text-ink">
+                다음 회차를 준비하고 있습니다.
+              </p>
+              <p className="text-sm leading-relaxed text-muted">
+                새 저녁이 정해지면 마감일과 정원을 이곳에 안내하겠습니다.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Hero image */}
+        <div className="order-1 lg:order-2">
+          <div className="overflow-hidden rounded-2xl border border-line shadow-[0_24px_60px_-30px_rgba(22,21,19,0.5)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero.png"
+              alt="촛불을 켠 저녁 식탁에 차려진 음식과 와인"
+              className="aspect-[3/2] w-full object-cover"
+            />
           </div>
-        </aside>
+        </div>
       </section>
 
-      {/* Reply card — application form */}
+      {/* Apply */}
       {open && (
         <section
           id="apply"
-          className="rise border-t-2 border-double pb-24 pt-14 rule"
-          style={{ animationDelay: '0.42s' }}
+          className="border-t border-line bg-surface"
         >
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="kicker text-[0.62rem] text-claret">신청서</p>
-              <h2 className="font-display mt-3 text-4xl font-light leading-tight tracking-tight text-ink">
-                자리에<br />
-                <span className="italic">초대받기</span>
-              </h2>
-              <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-soft">
-                아래 항목을 채워 보내주세요. 추첨 결과는 마감 이후
-                이메일로만 안내드립니다.
-              </p>
-            </div>
-            <div className="lg:col-span-8">
-              <ApplyForm />
+          <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-10 lg:py-20">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="label text-accent">신청서</p>
+                <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink">
+                  자리에 초대받기
+                </h2>
+                <p className="mt-4 max-w-xs text-base leading-relaxed text-muted">
+                  아래 항목을 채워 보내주세요. 추첨 결과는 마감 이후
+                  이메일로만 안내드립니다.
+                </p>
+                <div className="mt-8 hidden overflow-hidden rounded-xl border border-line lg:block">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/detail.png"
+                    alt="식탁에서 음식을 나누는 손길"
+                    className="aspect-square w-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="lg:col-span-8">
+                <ApplyForm />
+              </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* Footer rule */}
-      <footer className="mt-auto flex items-center justify-between border-t pb-10 pt-4 rule">
-        <span className="kicker text-[0.6rem] text-ink-faint">
-          Upusium
-        </span>
-        <span className="text-xs italic text-ink-faint">
-          한 회차에 한 번, 진심으로.
-        </span>
+      {/* Footer */}
+      <footer className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-8 sm:px-10">
+        <span className="text-sm font-bold text-ink">Upusium</span>
+        <span className="text-sm text-faint">한 회차에 한 번, 진심으로.</span>
       </footer>
-    </main>
+    </div>
   )
 }

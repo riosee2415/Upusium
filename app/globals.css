@@ -1,125 +1,158 @@
 @import "tailwindcss";
 
 :root {
-  /* Editorial Classic — warm paper, ink, claret, gold */
-  --paper: #f4efe6;
-  --paper-deep: #ede5d6;
-  --ink: #1c1a17;
-  --ink-soft: #4a443b;
-  --ink-faint: #8c8275;
-  --claret: #7c2d28;
-  --gold: #a07c3b;
-  --rule: #c9bda6;
+  /* Light modern editorial — warm white, near-black ink, ember accent */
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --ink: #161513;
+  --ink-2: #4a4843;
+  --ink-3: #76736b;
+  --line: #e4e1d8;
+  --line-strong: #161513;
+  --accent: #b5431f;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
-  --color-claret: var(--claret);
-  --color-gold: var(--gold);
-  --color-rule: var(--rule);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
+  --color-muted: var(--ink-2);
+  --color-faint: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 이탤릭 전면 금지 */
+* {
+  font-style: normal;
 }
 
 body {
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body), Georgia, "Times New Roman", serif;
-  font-feature-settings: "liga" 1, "onum" 1;
-  /* Faint paper grain via layered radial noise + warm vignette */
-  background-image:
-    radial-gradient(
-      130% 90% at 50% -10%,
-      rgba(160, 124, 59, 0.07),
-      transparent 60%
-    ),
-    radial-gradient(
-      90% 80% at 100% 100%,
-      rgba(124, 45, 40, 0.05),
-      transparent 55%
-    ),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-  background-attachment: fixed, fixed, fixed;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.011em;
 }
 
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
+/* Eyebrow label — uppercase, tracked, high-contrast (no small-caps, no italic) */
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
-/* Small-caps editorial labels */
-.kicker {
-  font-family: var(--font-display), Georgia, serif;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.32em;
-  font-weight: 500;
-}
-
-/* Hairline rules */
 .rule {
-  border-color: var(--rule);
+  border-color: var(--line);
 }
 
-/* Underline-only field treatment */
-.field-line {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  border-radius: 0;
-  outline: none;
+/* Bordered input — clearly visible, high contrast */
+.field {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 0.625rem;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--ink);
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.field-line::placeholder {
-  color: var(--ink-faint);
-  font-style: italic;
+.field::placeholder {
+  color: #a9a69c;
 }
-.field-line:focus {
+.field:hover {
+  border-color: #cdc9bd;
+}
+.field:focus {
   outline: none;
-  border-bottom-color: var(--claret);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(22, 21, 19, 0.1);
 }
-.field-line:focus-visible {
-  outline: 2px solid var(--claret);
+.field:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(22, 21, 19, 0.14);
+}
+
+/* Solid ink primary button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 0.625rem;
+  border: 1.5px solid var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+.btn:hover:not(:disabled) {
+  background: #000;
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn:focus-visible {
+  outline: 3px solid rgba(22, 21, 19, 0.32);
   outline-offset: 2px;
 }
 
-/* Letterpress-ish primary action */
-.btn-press {
-  transition: transform 0.18s ease, box-shadow 0.18s ease,
-    background-color 0.25s ease;
+/* Secondary / ghost button */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
 }
-.btn-press:hover:not(:disabled) {
-  transform: translateY(-1px);
+.btn-ghost:hover {
+  border-color: var(--ink);
 }
-.btn-press:active:not(:disabled) {
-  transform: translateY(0);
+.btn-ghost.is-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.btn-ghost.is-accent:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-ghost:focus-visible {
+  outline: 3px solid rgba(22, 21, 19, 0.28);
+  outline-offset: 2px;
 }
 
-/* Staggered fade-up on load */
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.rise {
-  opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
-    opacity: 1;
-  }
-  .btn-press:hover:not(:disabled) {
+  .btn:hover:not(:disabled) {
     transform: none;
   }
 }

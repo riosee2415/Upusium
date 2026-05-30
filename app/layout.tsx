@@ -1,24 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Newsreader } from "next/font/google";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-body",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Upusium",
-  description: "주기적 저녁 모임 Upusium — 신청과 추첨.",
+  description:
+    "저녁을 함께 나누는 사적인 식탁. 주기적 저녁 모임 Upusium 신청·추첨.",
 };
 
 export default function RootLayout({
@@ -27,11 +13,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="ko"
-      className={`${fraunces.variable} ${newsreader.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="ko" className="h-full">
+      <head>
+        <link
+          rel="preconnect"
+          href="https://cdn.jsdelivr.net"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-bg text-ink antialiased">
+        {children}
+      </body>
     </html>
   );
 }
