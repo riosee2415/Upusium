@@ -1,5 +1,32 @@
 {
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/scripts/load-rules.mjs\"",
+            "timeout": 15,
+            "statusMessage": "Loading rules.md"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"${CLAUDE_PROJECT_DIR:-.}/.claude/scripts/remind-rules.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }
