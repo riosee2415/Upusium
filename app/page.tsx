@@ -77,6 +77,26 @@ export default async function Home() {
   const closed = round ? isClosed(round.deadline) : true
   const open = Boolean(round) && !closed
 
+  const dateValue = (iso: string) => (
+    <span className="tabular-nums">
+      {formatKST(iso)}
+      <span className="ml-1.5 text-xs font-medium text-faint">KST</span>
+    </span>
+  )
+
+  const stats: { label: string; value: React.ReactNode }[] = round
+    ? [
+        { label: '신청 마감', value: dateValue(round.deadline) },
+        ...(round.event_date
+          ? [{ label: '진행 일시', value: dateValue(round.event_date) }]
+          : []),
+        ...(round.location
+          ? [{ label: '장소', value: round.location }]
+          : []),
+        { label: '한정 좌석', value: `${round.capacity}석` },
+      ]
+    : []
+
   return (
     <div className="flex min-h-full flex-col">
       {/* Top bar */}
@@ -115,23 +135,27 @@ export default async function Home() {
 
           {open && round ? (
             <div className="mt-10 flex flex-col gap-6">
-              <div className="glass inline-flex w-fit flex-wrap items-center gap-x-9 gap-y-3 px-6 py-4">
-                <div>
-                  <dt className="label">신청 마감</dt>
-                  <dd className="mt-1.5 text-base font-semibold tabular-nums text-fg">
-                    {formatKST(round.deadline)}
-                    <span className="ml-1.5 text-xs font-medium text-faint">
-                      KST
-                    </span>
-                  </dd>
-                </div>
-                <div className="h-9 w-px bg-line" />
-                <div>
-                  <dt className="label">한정 좌석</dt>
-                  <dd className="mt-1.5 text-base font-semibold text-fg">
-                    {round.capacity}석
-                  </dd>
-                </div>
+              <div className="glass w-fit overflow-hidden">
+                <dl className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2">
+                  {stats.map((s, i) => {
+                    const spanLast =
+                      stats.length % 2 === 1 && i === stats.length - 1
+                    return (
+                      <div
+                        key={s.label}
+                        className={
+                          'bg-bg/40 px-6 py-4 backdrop-blur-sm sm:px-7 sm:py-5 ' +
+                          (spanLast ? 'sm:col-span-2' : '')
+                        }
+                      >
+                        <dt className="label">{s.label}</dt>
+                        <dd className="mt-2 text-base font-semibold text-fg [word-break:keep-all]">
+                          {s.value}
+                        </dd>
+                      </div>
+                    )
+                  })}
+                </dl>
               </div>
               <a href="#apply" className="btn w-fit">
                 이번 회차 신청하기

@@ -32,6 +32,15 @@ function formatKST(iso: string | null): string {
   }).format(new Date(iso))
 }
 
+// 저장된 UTC ISO → datetime-local 입력값(YYYY-MM-DDTHH:mm).
+// 생성 폼이 new Date(input).toISOString()으로 로컬→UTC 변환하므로 프리필도 로컬 getter로 대칭 변환.
+function toLocalInput(iso: string | null): string {
+  if (!iso) return ''
+  const d = new Date(iso)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
 const STATUS_LABEL: Record<Application['status'], string> = {
   pending: '대기',
   selected: '당첨',
@@ -59,6 +68,7 @@ export default function Dashboard() {
   const [result, setResult] = useState<string>('')
   const [reasonApp, setReasonApp] = useState<Application | null>(null)
   const [confirm, setConfirm] = useState<Confirm | null>(null)
+  const [editRound, setEditRound] = useState<Round | null>(null)
 
   async function loadRounds() {
     const r = await fetch('/api/admin/rounds').then((x) => x.json())
@@ -94,6 +104,34 @@ export default function Dashboard() {
       }),
     })
     form.reset()
+    await loadRounds()
+  }
+
+  async function updateRound(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!editRound) return
+    const form = e.currentTarget
+    const data = Object.fromEntries(new FormData(form))
+    const r = await fetch('/api/admin/rounds', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: editRound.id,
+        name: data.name,
+        capacity: Number(data.capacity),
+        deadline: new Date(data.deadline as string).toISOString(),
+        event_date: data.event_date
+          ? new Date(data.event_date as string).toISOString()
+          : null,
+        location: data.location || null,
+      }),
+    }).then((x) => x.json())
+    if (!r.ok) {
+      setResult(`수정 실패: ${r.error ?? '알 수 없는 오류'}`)
+      return
+    }
+    setResult(`‘${data.name}’ 회차를 수정했습니다.`)
+    setEditRound(null)
     await loadRounds()
   }
 
@@ -345,6 +383,13 @@ export default function Dashboard() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => setEditRound(round)}
+                      className="btn-ghost"
+                    >
+                      수정
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => askDelete(round)}
                       className="btn-ghost is-danger"
                       aria-label={`${round.name} 회차 삭제`}
@@ -465,6 +510,93 @@ export default function Dashboard() {
             <DialogDescription>{reasonApp?.email}</DialogDescription>
           </DialogHeader>
           <p className="dialog-body">{reasonApp?.reason}</p>
+        </DialogContent>
+      </Dialog>
+
+      {/* 회차 수정 모달 */}
+      <Dialog
+        open={!!editRound}
+        onOpenChange={(o) => {
+          if (!o) setEditRound(null)
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>회차 수정</DialogTitle>
+            <DialogDescription>{editRound?.name}</DialogDescription>
+          </DialogHeader>
+          {editRound && (
+            <form
+              key={editRound.id}
+              onSubmit={updateRound}
+              className="space-y-5"
+            >
+              <DeskField label="회차 이름" required>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  defaultValue={editRound.name}
+                  className="field"
+                />
+              </DeskField>
+
+              <div className="grid grid-cols-2 gap-4">
+                <DeskField label="정원" required>
+                  <input
+                    type="number"
+                    name="capacity"
+                    required
+                    min={1}
+                    defaultValue={editRound.capacity}
+                    className="field tabular-nums"
+                  />
+                </DeskField>
+                <DeskField label="장소" hint="선택">
+                  <input
+                    type="text"
+                    name="location"
+                    defaultValue={editRound.location ?? ''}
+                    placeholder="비워둬도 됨"
+                    className="field"
+                  />
+                </DeskField>
+              </div>
+
+              <DeskField label="신청 마감" hint="KST" required>
+                <input
+                  type="datetime-local"
+                  name="deadline"
+                  required
+                  defaultValue={toLocalInput(editRound.deadline)}
+                  className="field tabular-nums"
+                />
+              </DeskField>
+
+              <DeskField label="모임 일시" hint="선택 · KST">
+                <input
+                  type="datetime-local"
+                  name="event_date"
+                  defaultValue={toLocalInput(editRound.event_date)}
+                  className="field tabular-nums"
+                />
+              </DeskField>
+
+              <div className="flex justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setEditRound(null)}
+                  className="btn-ghost"
+                >
+                  취소
+                </button>
+                <button type="submit" className="btn">
+                  저장
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
 
