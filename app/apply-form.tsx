@@ -14,23 +14,28 @@ export default function ApplyForm() {
     const data = Object.fromEntries(new FormData(form))
     const payload = { ...data, consent: data.consent === 'on' }
 
-    const res = await fetch('/api/apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    const json = await res.json()
-    if (res.ok && json.ok) {
-      setStatus('done')
-    } else {
+    try {
+      const res = await fetch('/api/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const json = await res.json()
+      if (res.ok && json.ok) {
+        setStatus('done')
+      } else {
+        setStatus('error')
+        setErrorMsg(
+          json.error === 'duplicate'
+            ? '이미 이 회차에 신청하셨습니다.'
+            : json.error === 'closed'
+              ? '신청이 마감되었습니다.'
+              : '신청 처리 중 문제가 발생했습니다.'
+        )
+      }
+    } catch {
       setStatus('error')
-      setErrorMsg(
-        json.error === 'duplicate'
-          ? '이미 이 회차에 신청하셨습니다.'
-          : json.error === 'closed'
-            ? '신청이 마감되었습니다.'
-            : '신청 처리 중 문제가 발생했습니다.'
-      )
+      setErrorMsg('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.')
     }
   }
 
