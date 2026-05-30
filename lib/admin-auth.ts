@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'crypto'
 import { cookies } from 'next/headers'
+import { ADMIN_COOKIE } from './admin-cookie'
 
 const PAYLOAD = 'admin'
 
@@ -23,7 +24,7 @@ export function verifySessionToken(token: string, secret: string): boolean {
   return timingSafeEqual(a, b)
 }
 
-export const ADMIN_COOKIE = 'upusium_admin'
+export { ADMIN_COOKIE }
 
 // 각 admin route 시작에서 호출. 서명 검증 실패 시 false.
 export async function isAdminRequest(): Promise<boolean> {
