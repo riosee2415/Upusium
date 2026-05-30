@@ -21,3 +21,21 @@ describe('buildWinnerEmail', () => {
     expect(mail.html).toContain('별도 안내')  // 장소 미정 시 표시 문구
   })
 })
+
+describe('buildWinnerEmail HTML escaping', () => {
+  it('escapes HTML in nickname', () => {
+    const mail = buildWinnerEmail(round, '<script>alert(1)</script>')
+    expect(mail.html).not.toContain('<script>alert(1)</script>')
+    expect(mail.html).toContain('&lt;script&gt;')
+  })
+  it('escapes HTML in location', () => {
+    const mail = buildWinnerEmail({ ...round, location: '<b>성수 & 한남</b>' }, '우푸')
+    expect(mail.html).not.toContain('<b>성수 & 한남</b>')
+    expect(mail.html).toContain('&lt;b&gt;')
+    expect(mail.html).toContain('&amp;')
+  })
+  it('escapes HTML in round name (body)', () => {
+    const mail = buildWinnerEmail({ ...round, name: 'Upusium <#3>' }, '우푸')
+    expect(mail.html).toContain('&lt;#3&gt;')
+  })
+})
