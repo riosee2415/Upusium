@@ -22,7 +22,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-bg text-ink antialiased">
+      <body className="min-h-full flex flex-col bg-bg text-fg antialiased">
+        <div className="aurora" aria-hidden="true" />
         {children}
       </body>
     </html>

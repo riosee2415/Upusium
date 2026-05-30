@@ -41,9 +41,9 @@ export default function ApplyForm() {
 
   if (status === 'done') {
     return (
-      <div className="card flex flex-col items-start gap-3 p-8">
+      <div className="rise flex flex-col items-start gap-3 py-4">
         <span className="label text-accent">접수 완료</span>
-        <p className="text-2xl font-extrabold leading-snug text-ink">
+        <p className="text-2xl font-extrabold leading-snug text-fg">
           신청이 완료되었습니다.
         </p>
         <p className="text-base leading-relaxed text-muted">
@@ -129,7 +129,7 @@ export default function ApplyForm() {
           type="checkbox"
           name="consent"
           required
-          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--ink)]"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--accent)]"
         />
         <span className="text-sm leading-relaxed text-muted">
           신청·추첨·결과 안내를 위해 입력한 개인정보(이메일 등)의 수집과
@@ -141,7 +141,7 @@ export default function ApplyForm() {
       {status === 'error' && (
         <p
           role="alert"
-          className="rounded-lg border border-accent/40 bg-accent/5 px-4 py-3 text-sm font-medium text-accent"
+          className="rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"
         >
           {errorMsg}
         </p>

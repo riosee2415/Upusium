@@ -34,17 +34,17 @@ export default function VotePage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
-        <span className="text-lg font-extrabold tracking-tight text-ink">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
+        <span className="text-lg font-extrabold tracking-tight text-fg">
           Upusium
         </span>
         <span className="label">운영실 · 비공개</span>
       </header>
 
       <main className="flex flex-1 items-center justify-center px-6 py-16">
-        <div className="card w-full max-w-md p-8 sm:p-10">
+        <div className="rise glass-strong w-full max-w-md p-8 sm:p-10">
           <p className="label text-accent">운영자 입장</p>
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-ink">
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-fg">
             Upusium 운영실
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted">
@@ -69,7 +69,7 @@ export default function VotePage() {
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-accent/40 bg-accent/5 px-4 py-3 text-sm font-medium text-accent"
+                className="rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"
               >
                 {error}
               </p>
@@ -83,7 +83,7 @@ export default function VotePage() {
       </main>
 
       <footer className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-8 sm:px-10">
-        <span className="text-sm font-bold text-ink">Upusium</span>
+        <span className="text-sm font-bold text-fg">Upusium</span>
         <span className="text-sm text-faint">운영실</span>
       </footer>
     </div>

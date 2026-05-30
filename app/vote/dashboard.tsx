@@ -22,9 +22,9 @@ const STATUS_LABEL: Record<Application['status'], string> = {
 }
 
 const STATUS_CLASS: Record<Application['status'], string> = {
-  pending: 'bg-line text-muted',
-  selected: 'bg-accent/10 text-accent',
-  notified: 'bg-ink text-white',
+  pending: 'bg-white/10 text-muted',
+  selected: 'bg-accent/15 text-accent',
+  notified: 'bg-accent text-white',
 }
 
 export default function Dashboard() {
@@ -100,26 +100,23 @@ export default function Dashboard() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-line px-6 py-5 sm:px-10">
-        <span className="text-lg font-extrabold tracking-tight text-ink">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-line px-6 py-6 sm:px-10">
+        <span className="text-lg font-extrabold tracking-tight text-fg">
           Upusium
         </span>
         <span className="label">운영실 · 편집 데스크</span>
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 sm:px-10">
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        <h1 className="rise text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
           회차 관리
         </h1>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Create round */}
           <section className="lg:col-span-5">
             <p className="label text-accent">새 회차 짓기</p>
-            <form
-              onSubmit={createRound}
-              className="card mt-4 space-y-5 p-6"
-            >
+            <form onSubmit={createRound} className="glass mt-4 space-y-5 p-6">
               <DeskField label="회차 이름" required>
                 <input
                   type="text"
@@ -185,7 +182,7 @@ export default function Dashboard() {
             {result && (
               <p
                 role="status"
-                className="mt-4 rounded-lg border border-ink/15 bg-surface px-4 py-3 text-sm font-semibold text-ink"
+                className="glass mt-4 px-4 py-3 text-sm font-semibold text-fg"
               >
                 {result}
               </p>
@@ -193,18 +190,18 @@ export default function Dashboard() {
 
             <ul className="mt-4 space-y-3">
               {rounds.length === 0 && (
-                <li className="card p-6 text-sm text-faint">
+                <li className="glass p-6 text-sm text-faint">
                   아직 회차가 없습니다. 왼쪽에서 첫 회차를 지어보세요.
                 </li>
               )}
               {rounds.map((round) => (
                 <li
                   key={round.id}
-                  className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between"
+                  className="glass flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xl font-bold leading-tight text-ink">
+                      <h3 className="text-xl font-bold leading-tight text-fg">
                         {round.name}
                       </h3>
                       {round.is_active && (
@@ -216,7 +213,7 @@ export default function Dashboard() {
                     <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
                       <span>
                         <span className="text-faint">정원 </span>
-                        <span className="font-bold text-ink">
+                        <span className="font-bold text-fg">
                           {round.capacity}
                         </span>
                         석
@@ -277,14 +274,14 @@ export default function Dashboard() {
             </div>
 
             {apps.length === 0 ? (
-              <p className="card mt-4 p-6 text-sm text-faint">
+              <p className="glass mt-4 p-6 text-sm text-faint">
                 아직 신청자가 없습니다.
               </p>
             ) : (
-              <div className="card mt-4 overflow-x-auto">
+              <div className="glass mt-4 overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-line bg-bg/60">
+                    <tr className="border-b border-line">
                       <Th>닉네임</Th>
                       <Th>이메일</Th>
                       <Th>직군</Th>
@@ -300,7 +297,7 @@ export default function Dashboard() {
                         className="border-b border-line align-top last:border-0"
                       >
                         <Td>
-                          <span className="font-semibold text-ink">
+                          <span className="font-semibold text-fg">
                             {a.nickname}
                           </span>
                         </Td>
@@ -335,7 +332,7 @@ export default function Dashboard() {
       </main>
 
       <footer className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-8 sm:px-10">
-        <span className="text-sm font-bold text-ink">Upusium</span>
+        <span className="text-sm font-bold text-fg">Upusium</span>
         <span className="text-sm text-faint">운영실</span>
       </footer>
     </div>
