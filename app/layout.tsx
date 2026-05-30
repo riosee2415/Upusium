@@ -11,9 +11,9 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Upusium",
+  title: "Upusium · 다음 시대를 여는 테이블",
   description:
-    "저녁을 함께 나누는 사적인 식탁. 주기적 저녁 모임 Upusium 신청·추첨.",
+    "AI·AX 시대를 함께 이끌 사람들이 격식 없이 마주 앉는 비공개 테이블. 주기적으로 열리는 Upusium의 참여 신청.",
 };
 
 export default function RootLayout({

@@ -17,18 +17,26 @@ function loadKey() {
 const KEY = loadKey()
 const MODEL = 'gpt-image-2'
 
+// 무드: 광학 / 빛 한 줄기 — 순수한 블랙 보이드, 빛만이 유일한 포인트.
+// 시네마틱·럭셔리·신비로움. AI/AX = "어둠을 가르는 한 줄기 지성의 빛"의 메타포.
 const jobs = [
   {
     file: 'public/images/hero.png',
     size: '1536x1024',
     prompt:
-      'Editorial magazine photograph of an intimate evening dinner table set for a small private gathering. A linen-clothed wooden table with a few lit candles, simple elegant ceramic plates, glasses of red wine, fresh bread and seasonal dishes, soft warm evening light from a nearby window, two or three empty chairs suggesting guests about to arrive. Bright, clean, modern editorial aesthetic, airy warm tones, shallow depth of field. No people, no faces, no text, no logos, no watermark. Photorealistic, high resolution.',
+      'Cinematic abstract fine-art photograph on a pure black void background. A single thin shaft of cold blue-white light cuts diagonally through total darkness and passes through a precisely faceted glass prism, refracting into a few clean parallel rays. Volumetric light, fine suspended dust particles glinting in the beam, deep absolute blacks dominating roughly 90 percent of the frame, with only one ribbon of luminous blue-white light. Minimal, luxurious, mysterious, high-end editorial, ultra sharp, shallow depth of field. No people, no faces, no text, no logos, no watermark. Photorealistic, high resolution.',
   },
   {
-    file: 'public/images/detail.png',
+    file: 'public/images/aperture.png',
     size: '1024x1024',
     prompt:
-      'Close-up editorial detail photograph of a shared dinner: a ceramic bowl of food being passed across a candlelit table, a linen napkin, a glass of wine, warm soft evening light, simple modern table setting. Bright clean editorial magazine aesthetic, warm airy tones, shallow depth of field. No faces, no text, no logos, no watermark. Photorealistic.',
+      'Cinematic abstract macro photograph on a pure black background. A single circular optical lens element catches one concentrated beam of cold blue-white light, producing concentric refraction rings and a faint lens flare against absolute darkness. Predominantly black (about 90 percent), one point of luminous light, volumetric haze, precision-engineered glass, mysterious and luxurious, high-end editorial. No people, no text, no logos, no watermark. Photorealistic, ultra sharp.',
+  },
+  {
+    file: 'public/images/host.png',
+    size: '1024x1024',
+    prompt:
+      'Cinematic abstract photograph on a pure black void. One faint shaft of pale blue-white light descends through deep darkness and soft drifting fog, catching a few suspended particles, fading into absolute black at the edges. Extremely minimal, contemplative, mysterious, luxurious, cinematic. Roughly 92 percent black with a single quiet ribbon of light. No people, no faces, no text, no logos, no watermark. Photorealistic, high resolution.',
   },
 ]
 

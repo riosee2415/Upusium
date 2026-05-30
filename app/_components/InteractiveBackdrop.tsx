@@ -2,14 +2,11 @@
 import { useEffect, useRef } from 'react'
 
 // 고정 위치 — SSR/CSR 마크업 일치(하이드레이션 안전)
+// 블랙 보이드 위 빛 한 줄기 — 오브는 소수·저채도로 절제(블루는 포인트).
 const ORBS = [
-  { x: 14, y: 18, s: 220, depth: 34, dur: 15, c: 'rgba(91,134,255,0.55)' },
-  { x: 78, y: 12, s: 280, depth: 22, dur: 19, c: 'rgba(58,91,219,0.5)' },
-  { x: 64, y: 64, s: 200, depth: 40, dur: 17, c: 'rgba(37,71,200,0.5)' },
-  { x: 24, y: 72, s: 240, depth: 28, dur: 21, c: 'rgba(120,160,255,0.42)' },
-  { x: 46, y: 38, s: 150, depth: 48, dur: 13, c: 'rgba(91,134,255,0.4)' },
-  { x: 88, y: 80, s: 170, depth: 36, dur: 23, c: 'rgba(30,58,138,0.5)' },
-  { x: 6, y: 48, s: 160, depth: 44, dur: 18, c: 'rgba(120,160,255,0.36)' },
+  { x: 82, y: 6, s: 300, depth: 26, dur: 19, c: 'rgba(91,134,255,0.4)' },
+  { x: 50, y: 110, s: 360, depth: 20, dur: 23, c: 'rgba(24,40,92,0.55)' },
+  { x: 12, y: 64, s: 200, depth: 40, dur: 17, c: 'rgba(58,91,219,0.26)' },
 ]
 
 export default function InteractiveBackdrop() {

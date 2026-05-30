@@ -46,8 +46,9 @@ export default function ApplyForm() {
         <p className="text-2xl font-extrabold leading-snug text-fg">
           신청이 완료되었습니다.
         </p>
-        <p className="text-base leading-relaxed text-muted">
-          결과는 이메일로 안내드립니다. 마감 이후 추첨이 진행됩니다.
+        <p className="text-base leading-relaxed text-muted [word-break:keep-all]">
+          마감 이후 선정이 진행되며, 결과는 이메일로 조용히 전해
+          드립니다.
         </p>
       </div>
     )
@@ -58,7 +59,7 @@ export default function ApplyForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-7">
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <Field label="이메일" hint="결과 안내 발송" required>
+        <Field label="이메일" hint="결과는 이곳으로" required>
           <input
             type="email"
             name="email"
@@ -69,41 +70,41 @@ export default function ApplyForm() {
           />
         </Field>
 
-        <Field label="닉네임" hint="자리에서 불릴 이름" required>
+        <Field label="닉네임" hint="테이블에서 불릴 이름" required>
           <input
             type="text"
             name="nickname"
             required
-            placeholder="예) 목요일의 미식가"
+            placeholder="예) 새벽을 여는 빌더"
             className="field"
           />
         </Field>
 
-        <Field label="직군" hint="선택">
+        <Field label="하시는 일" hint="선택">
           <input
             type="text"
             name="job"
-            placeholder="하는 일 (비워둬도 됩니다)"
+            placeholder="분야·역할 (비워두셔도 됩니다)"
             className="field"
           />
         </Field>
 
-        <Field label="못 먹는 음식" hint="선택">
+        <Field label="못 드시는 음식" hint="선택">
           <input
             type="text"
             name="food_restriction"
-            placeholder="알레르기·기피 음식"
+            placeholder="알레르기·기피 음식 (있다면)"
             className="field"
           />
         </Field>
       </div>
 
-      <Field label="참여 이유" required>
+      <Field label="이 테이블을 찾은 이유" required>
         <textarea
           name="reason"
           required
           rows={4}
-          placeholder="어떤 저녁을 기대하시나요?"
+          placeholder="어떤 대화를 기대하시는지, 어떤 마음으로 이 자리를 찾으셨는지 들려주세요."
           className="field resize-none leading-relaxed"
         />
       </Field>
