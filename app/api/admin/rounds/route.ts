@@ -49,3 +49,17 @@ export async function PATCH(request: Request) {
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 })
   return NextResponse.json({ ok: true, round: data })
 }
+
+export async function DELETE(request: Request) {
+  const denied = await guard(); if (denied) return denied
+  const { searchParams } = new URL(request.url)
+  const id = searchParams.get('id')
+  if (!id) return NextResponse.json({ ok: false, error: 'missing_id' }, { status: 400 })
+  const supabase = getServiceClient()
+  // 해당 회차의 신청자를 먼저 삭제(FK)한 뒤 회차 삭제
+  const { error: appErr } = await supabase.from('applications').delete().eq('round_id', id)
+  if (appErr) return NextResponse.json({ ok: false, error: appErr.message }, { status: 400 })
+  const { error } = await supabase.from('rounds').delete().eq('id', id)
+  if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 })
+  return NextResponse.json({ ok: true })
+}

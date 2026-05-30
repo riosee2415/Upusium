@@ -404,6 +404,25 @@ body::before {
 .btn-ghost.is-accent:hover {
   background: rgba(91, 134, 255, 0.12);
 }
+.btn-ghost.is-danger {
+  border-color: rgba(255, 95, 95, 0.42);
+  color: #ff9b9b;
+}
+.btn-ghost.is-danger:hover {
+  border-color: rgba(255, 95, 95, 0.6);
+  background: rgba(255, 70, 70, 0.12);
+}
+@keyframes dotpulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
 .btn-ghost:focus-visible {
   outline: 3px solid rgba(91, 134, 255, 0.5);
   outline-offset: 2px;

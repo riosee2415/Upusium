@@ -79,6 +79,28 @@ export default function Dashboard() {
     await loadRounds()
   }
 
+  async function deleteRound(round: Round) {
+    if (
+      !confirm(
+        `‘${round.name}’ 회차를 삭제합니다.\n이 회차의 신청자 데이터도 함께 삭제되며, 되돌릴 수 없습니다.\n\n진행할까요?`
+      )
+    )
+      return
+    const r = await fetch(`/api/admin/rounds?id=${round.id}`, {
+      method: 'DELETE',
+    }).then((x) => x.json())
+    if (!r.ok) {
+      setResult(`삭제 실패: ${r.error ?? '알 수 없는 오류'}`)
+      return
+    }
+    if (selectedId === round.id) {
+      setSelectedId(null)
+      setApps([])
+    }
+    setResult(`‘${round.name}’ 회차를 삭제했습니다.`)
+    await loadRounds()
+  }
+
   async function drawAndNotify(round: Round) {
     if (
       !confirm(
@@ -197,7 +219,12 @@ export default function Dashboard() {
               {rounds.map((round) => (
                 <li
                   key={round.id}
-                  className="glass flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between"
+                  className={
+                    'glass flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between ' +
+                    (round.is_active
+                      ? 'ring-1 ring-accent/60 shadow-[0_0_46px_-14px_rgba(91,134,255,0.7)]'
+                      : '')
+                  }
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -205,8 +232,9 @@ export default function Dashboard() {
                         {round.name}
                       </h3>
                       {round.is_active && (
-                        <span className="rounded-md bg-accent px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">
-                          활성
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-white">
+                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] [animation:dotpulse_1.6s_ease-in-out_infinite]" />
+                          Active
                         </span>
                       )}
                     </div>
@@ -254,6 +282,14 @@ export default function Dashboard() {
                       className="btn-ghost is-accent"
                     >
                       추첨 후 발송
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => deleteRound(round)}
+                      className="btn-ghost is-danger"
+                      aria-label={`${round.name} 회차 삭제`}
+                    >
+                      삭제
                     </button>
                   </div>
                 </li>
