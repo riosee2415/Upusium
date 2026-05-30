@@ -1,6 +1,23 @@
 'use client'
 import { useEffect, useState } from 'react'
 import type { Round, Application } from '@/lib/types'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog'
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel,
+} from '@/components/ui/alert-dialog'
 
 function formatKST(iso: string | null): string {
   if (!iso) return '—'
@@ -27,11 +44,21 @@ const STATUS_CLASS: Record<Application['status'], string> = {
   notified: 'bg-accent text-white',
 }
 
+type Confirm = {
+  title: string
+  description: string
+  confirmLabel: string
+  danger?: boolean
+  onConfirm: () => void | Promise<void>
+}
+
 export default function Dashboard() {
   const [rounds, setRounds] = useState<Round[]>([])
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [apps, setApps] = useState<Application[]>([])
   const [result, setResult] = useState<string>('')
+  const [reasonApp, setReasonApp] = useState<Application | null>(null)
+  const [confirm, setConfirm] = useState<Confirm | null>(null)
 
   async function loadRounds() {
     const r = await fetch('/api/admin/rounds').then((x) => x.json())
@@ -79,13 +106,8 @@ export default function Dashboard() {
     await loadRounds()
   }
 
-  async function deleteRound(round: Round) {
-    if (
-      !confirm(
-        `‘${round.name}’ 회차를 삭제합니다.\n이 회차의 신청자 데이터도 함께 삭제되며, 되돌릴 수 없습니다.\n\n진행할까요?`
-      )
-    )
-      return
+  // --- 확정형 작업들 (확인 다이얼로그 통과 후 실행) ---
+  async function doDelete(round: Round) {
     const r = await fetch(`/api/admin/rounds?id=${round.id}`, {
       method: 'DELETE',
     }).then((x) => x.json())
@@ -101,21 +123,59 @@ export default function Dashboard() {
     await loadRounds()
   }
 
-  async function drawAndNotify(round: Round) {
-    if (
-      !confirm(
-        `${round.name}: 정원 ${round.capacity}명을 추첨해 당첨 메일을 발송합니다. 진행할까요?`
-      )
-    )
-      return
+  async function doDraw(round: Round) {
     setResult('발송 중…')
     const r = await fetch('/api/admin/draw-and-notify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ round_id: round.id }),
     }).then((x) => x.json())
-    setResult(`총 ${r.total}명 · 성공 ${r.sent} · 실패 ${r.failed?.length ?? 0}`)
+    setResult(
+      `총 ${r.total}명 · 성공 ${r.sent} · 실패 ${r.failed?.length ?? 0}`
+    )
     if (selectedId === round.id) loadApps(round.id)
+  }
+
+  async function doResend(app: Application) {
+    setResult(`${app.nickname}님께 재발송 중…`)
+    const r = await fetch('/api/admin/resend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ application_id: app.id }),
+    }).then((x) => x.json())
+    setResult(
+      r.ok
+        ? `${app.nickname}님께 재발송 완료.`
+        : `재발송 실패: ${r.error ?? '알 수 없는 오류'}`
+    )
+    if (selectedId) loadApps(selectedId)
+  }
+
+  // --- 확인 다이얼로그 트리거 ---
+  function askDelete(round: Round) {
+    setConfirm({
+      title: '회차를 삭제할까요?',
+      description: `‘${round.name}’ 회차를 삭제합니다. 이 회차의 신청자 데이터도 함께 삭제되며, 되돌릴 수 없습니다.`,
+      confirmLabel: '삭제',
+      danger: true,
+      onConfirm: () => doDelete(round),
+    })
+  }
+  function askDraw(round: Round) {
+    setConfirm({
+      title: '추첨 후 발송할까요?',
+      description: `‘${round.name}’ 정원 ${round.capacity}명을 추첨해 당첨 안내 메일을 발송합니다. 이미 선정된 인원이 있으면 그 대상에게 발송합니다.`,
+      confirmLabel: '추첨 후 발송',
+      onConfirm: () => doDraw(round),
+    })
+  }
+  function askResend(app: Application) {
+    setConfirm({
+      title: '안내 메일을 재발송할까요?',
+      description: `${app.nickname}(${app.email})님께 당첨 안내 메일을 다시 보냅니다.`,
+      confirmLabel: '재발송',
+      onConfirm: () => doResend(app),
+    })
   }
 
   const selectedRound = rounds.find((r) => r.id === selectedId) ?? null
@@ -278,14 +338,14 @@ export default function Dashboard() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => drawAndNotify(round)}
+                      onClick={() => askDraw(round)}
                       className="btn-ghost is-accent"
                     >
                       추첨 후 발송
                     </button>
                     <button
                       type="button"
-                      onClick={() => deleteRound(round)}
+                      onClick={() => askDelete(round)}
                       className="btn-ghost is-danger"
                       aria-label={`${round.name} 회차 삭제`}
                     >
@@ -324,6 +384,7 @@ export default function Dashboard() {
                       <Th>못 먹는 음식</Th>
                       <Th>이유</Th>
                       <Th>상태</Th>
+                      <Th>작업</Th>
                     </tr>
                   </thead>
                   <tbody>
@@ -343,9 +404,15 @@ export default function Dashboard() {
                         <Td>{a.job || <Dash />}</Td>
                         <Td>{a.food_restriction || <Dash />}</Td>
                         <Td>
-                          <span className="block max-w-xs leading-relaxed text-muted">
+                          {/* 길이와 무관하게 한 줄 말줄임 → 클릭 시 모달 */}
+                          <button
+                            type="button"
+                            onClick={() => setReasonApp(a)}
+                            title="클릭하면 전체 내용을 봅니다"
+                            className="block w-full max-w-[12rem] truncate text-left text-muted underline-offset-2 transition-colors hover:text-fg hover:underline sm:max-w-[20rem]"
+                          >
                             {a.reason}
-                          </span>
+                          </button>
                         </Td>
                         <Td>
                           <span
@@ -356,6 +423,19 @@ export default function Dashboard() {
                           >
                             {STATUS_LABEL[a.status]}
                           </span>
+                        </Td>
+                        <Td>
+                          {a.status === 'pending' ? (
+                            <Dash />
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => askResend(a)}
+                              className="btn-ghost is-accent !px-3 !py-1.5 !text-xs"
+                            >
+                              재발송
+                            </button>
+                          )}
                         </Td>
                       </tr>
                     ))}
@@ -371,6 +451,48 @@ export default function Dashboard() {
         <span className="text-sm font-bold text-fg">Upusium</span>
         <span className="text-sm text-faint">운영실</span>
       </footer>
+
+      {/* 이유 전체 보기 모달 */}
+      <Dialog
+        open={!!reasonApp}
+        onOpenChange={(o) => {
+          if (!o) setReasonApp(null)
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{reasonApp?.nickname}님의 참여 이유</DialogTitle>
+            <DialogDescription>{reasonApp?.email}</DialogDescription>
+          </DialogHeader>
+          <p className="dialog-body">{reasonApp?.reason}</p>
+        </DialogContent>
+      </Dialog>
+
+      {/* 확인 다이얼로그 (삭제 · 발송 · 재발송) */}
+      <AlertDialog
+        open={!!confirm}
+        onOpenChange={(o) => {
+          if (!o) setConfirm(null)
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{confirm?.title}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirm?.description}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>취소</AlertDialogCancel>
+            <AlertDialogAction
+              className={confirm?.danger ? 'btn-danger' : 'btn'}
+              onClick={() => confirm?.onConfirm()}
+            >
+              {confirm?.confirmLabel ?? '확인'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
