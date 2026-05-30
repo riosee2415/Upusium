@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import InteractiveBackdrop from "./_components/InteractiveBackdrop";
+import OpticalField from "./_components/OpticalField";
+import Intro from "./_components/Intro";
 
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
@@ -24,13 +25,9 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${pretendard.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-bg text-fg antialiased">
-        <div className="intro" aria-hidden="true">
-          <div className="intro-inner">
-            <span className="intro-word">Upusium</span>
-            <div className="intro-line" />
-          </div>
-        </div>
-        <InteractiveBackdrop />
+        <Intro />
+        <OpticalField />
+        <div className="grid-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>
