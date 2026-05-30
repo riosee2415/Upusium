@@ -124,14 +124,28 @@ body::before {
   }
 }
 
-/* ---------- Scroll parallax (3D, driven by --p from <Parallax/>) ---------- */
-.parallax {
-  --p: 0;
-  transform: perspective(1400px)
-    translate3d(0, calc(var(--p) * var(--pspeed, 1) * -60px), calc(var(--p) * var(--pdepth, 0) * -120px))
-    rotateX(calc(var(--p) * var(--prot, 0) * -6deg));
+/* ---------- Continuous 3D parallax scene (driven by --t / --at) ----------
+   --t : signed viewport position (-1 above center .. +1 below center)
+   --at: abs(--t) — depth/opacity/blur are symmetric, motion is signed.
+   Reacts continuously BOTH directions (scroll up AND down). */
+.scene {
+  --t: 0;
+  --at: 0;
+  transform: perspective(1300px)
+    translate3d(
+      0,
+      calc(var(--t) * var(--sy, 1) * 72px),
+      calc(var(--at) * var(--sz, 1) * -190px)
+    )
+    rotateX(calc(var(--t) * var(--srx, 1) * -8deg))
+    scale(calc(1 - var(--at) * 0.06));
+  opacity: calc(1 - var(--at) * var(--sf, 1) * 0.62);
+  filter: blur(calc(var(--at) * var(--sb, 1) * 1.6px));
   transform-style: preserve-3d;
-  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.42s ease, filter 0.42s ease;
+  will-change: transform, opacity, filter;
 }
 
 /* ---------- Rotating optical ring motif (behind section indices) ---------- */
@@ -598,8 +612,10 @@ body::before {
   .optical-ring::before {
     animation: none;
   }
-  .parallax {
+  .scene {
     transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
   }
   .float {
     animation: none;
