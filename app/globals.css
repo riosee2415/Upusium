@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Editorial Classic — warm paper, ink, claret, gold */
+  --paper: #f4efe6;
+  --paper-deep: #ede5d6;
+  --ink: #1c1a17;
+  --ink-soft: #4a443b;
+  --ink-faint: #8c8275;
+  --claret: #7c2d28;
+  --gold: #a07c3b;
+  --rule: #c9bda6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-claret: var(--claret);
+  --color-gold: var(--gold);
+  --color-rule: var(--rule);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+  font-feature-settings: "liga" 1, "onum" 1;
+  /* Faint paper grain via layered radial noise + warm vignette */
+  background-image:
+    radial-gradient(
+      130% 90% at 50% -10%,
+      rgba(160, 124, 59, 0.07),
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 100% 100%,
+      rgba(124, 45, 40, 0.05),
+      transparent 55%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Small-caps editorial labels */
+.kicker {
+  font-family: var(--font-display), Georgia, serif;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.32em;
+  font-weight: 500;
+}
+
+/* Hairline rules */
+.rule {
+  border-color: var(--rule);
+}
+
+/* Underline-only field treatment */
+.field-line {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  outline: none;
+  color: var(--ink);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.field-line::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.field-line:focus {
+  border-bottom-color: var(--claret);
+}
+
+/* Letterpress-ish primary action */
+.btn-press {
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.25s ease;
+}
+.btn-press:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-press:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Staggered fade-up on load */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+  .btn-press:hover:not(:disabled) {
+    transform: none;
+  }
 }
