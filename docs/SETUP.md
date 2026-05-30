@@ -4,9 +4,10 @@
 
 1. [supabase.com](https://supabase.com)에 접속해 새 프로젝트를 생성한다.
 2. 좌측 메뉴에서 **SQL Editor**를 열고 `supabase/schema.sql` 파일 전체 내용을 붙여넣은 뒤 **Run**을 클릭한다.
-3. **Project Settings > API**로 이동한다.
+3. **Project Settings > API Keys**로 이동한다.
    - `Project URL` → `.env.local`의 `NEXT_PUBLIC_SUPABASE_URL`에 입력
-   - `service_role` 키(Secret) → `SUPABASE_SERVICE_ROLE_KEY`에 입력 (절대 외부에 노출하지 말 것)
+   - **Secret key**(`sb_secret_…`, 구 `service_role`) → `SUPABASE_SECRET_KEY`에 입력 (서버 전용 권한 키 — 절대 외부에 노출하거나 `NEXT_PUBLIC_`로 두지 말 것)
+   - > Publishable key(`sb_publishable_…`, 구 anon)는 클라이언트용이며 이 앱에서는 사용하지 않는다. 모든 DB 접근이 서버에서 Secret key로 이뤄진다(RLS 미사용).
 
 ## 2. Gmail 앱 비밀번호 설정
 
@@ -66,7 +67,7 @@ npm run dev
    | 변수명 | 설명 |
    |---|---|
    | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Project URL |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role 키 |
+   | `SUPABASE_SECRET_KEY` | Supabase Secret key(`sb_secret_…`, 구 service_role) — 서버 전용 |
    | `ADMIN_PASSWORD` | 운영자 비밀번호 |
    | `ADMIN_SESSION_SECRET` | 세션 서명용 랜덤 문자열 |
    | `GMAIL_USER` | 발신 Gmail 주소 |
