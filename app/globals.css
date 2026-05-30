@@ -20,8 +20,8 @@
   --color-faint: var(--ink-3);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-pretendard), -apple-system, BlinkMacSystemFont,
+    system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 /* 이탤릭 전면 금지 */
