@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 // 풀스크린 광학 포털 인트로 — 빛 관통 → 파티클 링 → UPUSIUM 발광 → 로더 → 줌아웃 디졸브.
 // 화면을 넓게 사용. canvas로 그려 "고난도 기술" 느낌.
@@ -10,6 +11,8 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 const clamp01 = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t)
 
 export default function Intro() {
+  const pathname = usePathname()
+  const skip = pathname?.startsWith('/vote') ?? false
   const [gone, setGone] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -17,6 +20,7 @@ export default function Intro() {
   const pctRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
+    if (skip) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setGone(true)
       return
@@ -202,9 +206,9 @@ export default function Intro() {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
     }
-  }, [])
+  }, [skip])
 
-  if (gone) return null
+  if (gone || skip) return null
 
   return (
     <div ref={wrapRef} className="intro2" aria-hidden="true">
@@ -219,7 +223,6 @@ export default function Intro() {
             000 / 100
           </span>
         </div>
-        <span className="intro2-tag">OPTICAL LATTICE · INITIALIZING</span>
       </div>
     </div>
   )

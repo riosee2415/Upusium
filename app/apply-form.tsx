@@ -70,7 +70,7 @@ export default function ApplyForm() {
           />
         </Field>
 
-        <Field label="닉네임" hint="테이블에서 불릴 이름" required>
+        <Field label="닉네임" hint="세션에서 불릴 이름" required>
           <input
             type="text"
             name="nickname"
@@ -99,7 +99,7 @@ export default function ApplyForm() {
         </Field>
       </div>
 
-      <Field label="이 테이블을 찾은 이유" required>
+      <Field label="이 자리를 찾은 이유" required>
         <textarea
           name="reason"
           required

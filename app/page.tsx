@@ -51,7 +51,7 @@ const STEPS = [
   {
     n: '03',
     t: '선정',
-    d: '한정된 좌석에 맞춰 신청자 가운데에서 선정합니다. 정해진 공식은 없지만, 테이블의 균형과 다양성을 함께 살핍니다.',
+    d: '한정된 좌석에 맞춰 신청자 가운데에서 선정합니다. 정해진 공식은 없지만, 세션의 균형과 다양성을 함께 살핍니다.',
   },
   {
     n: '04',
@@ -84,18 +84,17 @@ export default async function Home() {
         <span className="text-lg font-extrabold tracking-tight text-fg">
           Upusium
         </span>
-        <span className="tech hidden sm:inline">OPTICAL LATTICE · v2.6</span>
         <span className="label">Private Gathering</span>
       </header>
 
       {/* Hero */}
       <section className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-12 px-6 py-12 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
         <Parallax speed={0.5} rot={0.4} depth={0.4} fade={0.5} className="order-2 lg:order-1">
-          <p className="label text-accent">AI · AX 시대를 여는 테이블</p>
+          <p className="label text-accent">AI · AX 시대를 여는 세션</p>
           <h1 className="mt-6 text-[clamp(2.7rem,6.2vw,4.6rem)] font-extrabold leading-[1.06] tracking-tight text-balance text-fg [word-break:keep-all]">
             다음 시대는{' '}
             <span className="glow bg-gradient-to-r from-[#aee9ff] via-[#7aa2ff] to-[#9b7bff] bg-clip-text text-transparent">
-              작은 테이블
+              작은 세션
             </span>
             에서 시작된다
           </h1>
@@ -107,7 +106,7 @@ export default async function Home() {
               못할 곳까지 나아가게 됩니다.
             </p>
             <p>
-              Upusium은 바로 그 순간을 위해 차린 비공개 테이블입니다. 거대한
+              Upusium은 바로 그 순간을 위해 차린 비공개 세션입니다. 거대한
               컨퍼런스도, 화려한 키노트도 아닙니다. 한 끼의 식사와 한 잔의 커피
               사이, 격식을 덜어낸 자리에서 다음 시대를 함께 만들어 갈 사람들이
               조용히 연결됩니다.
@@ -142,7 +141,7 @@ export default async function Home() {
           ) : (
             <div className="glass mt-10 w-fit px-6 py-5">
               <p className="text-base font-semibold text-fg">
-                다음 테이블을 준비하고 있습니다.
+                다음 세션을 준비하고 있습니다.
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 새 회차가 열리면 마감과 좌석을 이곳에 안내드립니다.
@@ -177,7 +176,7 @@ export default async function Home() {
         <div className="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[0.8fr_1.2fr]">
           <Parallax speed={1.1} rot={1.1} depth={0.8}>
             <h2 className="text-[clamp(1.9rem,3.4vw,2.8rem)] font-extrabold leading-[1.12] tracking-tight text-fg [word-break:keep-all]">
-              이 테이블은 하나의 약속에서 시작되었습니다.
+              이 자리는 하나의 약속에서 시작되었습니다.
             </h2>
           </Parallax>
           <Parallax speed={0.5} rot={0.5} depth={0.5} fade={0.6}>
@@ -188,10 +187,10 @@ export default async function Home() {
                 부족했고, 그 마음은 시간이 지날수록 오히려 더 또렷해졌습니다.
               </p>
               <p>
-                하지만 수천 명을 한자리에 모실 수는 없었습니다. 그래서 테이블은
+                하지만 수천 명을 한자리에 모실 수는 없었습니다. 그래서 세션은
                 작게 유지하기로 했습니다. 한 번에 모두를 부르는 대신, 회차를
                 거듭하며 한 분 한 분과 마주 앉는 방식을 택했습니다. 작은
-                테이블이어야만 가능한 밀도가 있다고 믿기 때문입니다.
+                자리여야만 가능한 밀도가 있다고 믿기 때문입니다.
               </p>
               <p>
                 거창한 강연도, 무거운 발표도 준비하지 않습니다. 한 끼의 식사와
@@ -209,11 +208,11 @@ export default async function Home() {
         <Parallax speed={0.7} rot={0.6} fade={0.6}>
           <div className="max-w-2xl">
             <h2 className="text-[clamp(1.9rem,3.4vw,2.8rem)] font-extrabold leading-[1.12] tracking-tight text-fg [word-break:keep-all]">
-              테이블 위에서 나누는 것
+              이 자리에서 나누는 것
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted [word-break:keep-all]">
               무대도 슬라이드도 없습니다. 대신, 매 회차마다 세 가지를 깊이
-              나눕니다. 이 셋이 겹쳐질 때 비로소 테이블은 하나의 장면이 됩니다.
+              나눕니다. 이 셋이 겹쳐질 때 비로소 세션은 하나의 장면이 됩니다.
             </p>
           </div>
         </Parallax>
@@ -255,7 +254,7 @@ export default async function Home() {
                 <p>
                   스타트업의 창업자든, 큰 조직에서 변화를 밀어붙이는 실무자든,
                   이제 막 첫 발을 뗀 사람이든 상관없습니다. 화려한 이력이나
-                  직함은 이 테이블에서 아무것도 증명하지 못합니다.
+                  직함은 이 자리에서 아무것도 증명하지 못합니다.
                 </p>
                 <p>
                   Upusium이 찾는 단 하나의 조건은 — AI·AX 시대를 구경하는
@@ -308,7 +307,7 @@ export default async function Home() {
               어떻게 함께하게 되나요
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted [word-break:keep-all]">
-              과정은 단순하고 조용합니다. 네 단계를 거쳐, 한 번의 테이블이
+              과정은 단순하고 조용합니다. 네 단계를 거쳐, 한 번의 세션이
               완성됩니다.
             </p>
           </div>
@@ -345,15 +344,22 @@ export default async function Home() {
               </Tilt3D>
               <div className="mt-3 flex items-center justify-between">
                 <span className="tech">SIGNAL / SINGLE-SOURCE</span>
-                <span className="tech tech-dim">UPU-LAB</span>
+                <span className="tech tech-dim">UpuLab</span>
               </div>
             </div>
           </Parallax>
           <Parallax speed={0.55} rot={0.5} depth={0.5} fade={0.6}>
             <div className="max-w-xl">
               <span className="label text-accent">Host</span>
-              <p className="mt-4 text-base font-semibold text-fg">
-                AI/AX Builder · CAIO
+              <p className="mt-4 text-[clamp(1.9rem,3.2vw,2.6rem)] font-extrabold tracking-tight text-fg">
+                윤상호
+              </p>
+              <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-base font-medium text-muted">
+                <span className="text-fg">Trus Group CAIO</span>
+                <span className="text-faint">·</span>
+                <span>UpuLab 운영</span>
+                <span className="text-faint">·</span>
+                <span>AI/AX Builder</span>
               </p>
               <blockquote className="glow mt-7 text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-[1.2] tracking-tight text-fg [word-break:keep-all]">
                 “기술보다 사람이 먼저 다음 시대를 만든다.”
@@ -366,9 +372,9 @@ export default async function Home() {
                   밀고 가는 사람들의 연결 없이는 오래가지 못합니다.
                 </p>
                 <p>
-                  UPU-LAB을 운영하며 같은 시대를 여는 사람들을 만나 왔고,
+                  UpuLab을 운영하며 같은 시대를 여는 사람들을 만나 왔고,
                   Upusium은 그 만남을 가장 사적인 형태로 이어가려는 시도입니다.
-                  한 번에 한 테이블씩, 다음 시대를 함께 만들어 갈 사람들을
+                  한 번에 한 세션씩, 다음 시대를 함께 만들어 갈 사람들을
                   초대합니다.
                 </p>
               </div>
@@ -393,7 +399,7 @@ export default async function Home() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Parallax speed={0.6} rot={0.5} depth={0.5} fade={0.6} className="lg:col-span-4">
               <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-fg [word-break:keep-all]">
-                테이블에 함께하기
+                세션에 합류하기
               </h2>
               <p className="mt-6 max-w-xs text-base leading-relaxed text-muted [word-break:keep-all]">
                 아래 항목을 채워 보내주세요. 긴 자기소개는 필요하지 않습니다.
@@ -414,7 +420,7 @@ export default async function Home() {
       {/* Footer */}
       <footer className="mx-auto mt-8 flex w-full max-w-6xl flex-col gap-3 border-t border-line px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
         <span className="text-sm font-bold text-fg">
-          Upusium · 다음 시대를 여는 테이블
+          Upusium · 다음 시대를 여는 세션
         </span>
         <span className="tech tech-dim">한 회차에 한 번, 진심으로.</span>
       </footer>
