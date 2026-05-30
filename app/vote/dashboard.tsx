@@ -205,7 +205,7 @@ export default function Dashboard() {
                         {round.name}
                       </h3>
                       {round.is_active && (
-                        <span className="rounded-full bg-accent px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">
+                        <span className="rounded-md bg-accent px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-white">
                           활성
                         </span>
                       )}
@@ -314,7 +314,7 @@ export default function Dashboard() {
                         <Td>
                           <span
                             className={
-                              'inline-block rounded-full px-2.5 py-1 text-xs font-bold ' +
+                              'inline-block rounded-md px-2.5 py-1 text-xs font-bold ' +
                               STATUS_CLASS[a.status]
                             }
                           >

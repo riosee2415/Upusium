@@ -141,7 +141,7 @@ export default function ApplyForm() {
       {status === 'error' && (
         <p
           role="alert"
-          className="rounded-lg border border-accent/50 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"
+          className="rounded-md border border-accent/50 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"
         >
           {errorMsg}
         </p>

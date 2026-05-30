@@ -119,8 +119,8 @@ export default async function Home() {
           className="rise order-1 lg:order-2"
           style={{ animationDelay: '0.2s' }}
         >
-          <Tilt3D className="float glass-strong overflow-hidden rounded-[1.5rem] p-2">
-            <div className="overflow-hidden rounded-[1.1rem]">
+          <Tilt3D className="float glass-strong overflow-hidden rounded-[10px] p-2">
+            <div className="overflow-hidden rounded-[6px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/hero.png"
@@ -146,7 +146,7 @@ export default async function Home() {
                   아래 항목을 채워 보내주세요. 추첨 결과는 마감 이후
                   이메일로만 안내드립니다.
                 </p>
-                <div className="mt-8 hidden overflow-hidden rounded-2xl border border-line lg:block">
+                <div className="mt-8 hidden overflow-hidden rounded-[10px] border border-line lg:block">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/images/detail.png"

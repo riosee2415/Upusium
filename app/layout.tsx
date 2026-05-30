@@ -24,6 +24,12 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${pretendard.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-bg text-fg antialiased">
+        <div className="intro" aria-hidden="true">
+          <div className="intro-inner">
+            <span className="intro-word">Upusium</span>
+            <div className="intro-line" />
+          </div>
+        </div>
         <InteractiveBackdrop />
         {children}
       </body>
